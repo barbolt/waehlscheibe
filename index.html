@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2a1d14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Wählscheibe">
+  <title>Wählscheibe</title>
+  <meta name="claude:search" content="Ein altes Telefon mit Wählscheibe zum Wählen per Finger: Finger ins Loch, bis zum Anschlag drehen, loslassen, die Scheibe läuft klickend zurück. Nach einer Pause wird die Nummer an die Telefon-App übergeben. Echte Fotos alter Telefone (FeTAp 61, GPO 746, DeTeWe) mit drehender Scheibe, Retro-Telefon, Drehscheibe.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <div class="hintergrund"></div>
+  <main>
+    <div class="anzeige leer">
+      <p class="hinweis">Finger ins Loch legen<br>und bis zum Anschlag drehen</p>
+      <div class="zeile">
+        <span class="nummer"></span>
+        <button type="button" class="loeschen" aria-label="Letzte Ziffer löschen (lang drücken: alles)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5h11a1.5 1.5 0 0 1 1.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5h-11L2.5 12zM11 9l6 6m0-6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="warte-balken"><i></i></div>
+    </div>
+    <div class="telefon"></div>
+  </main>
+
+  <button type="button" class="zahnrad" aria-label="Einstellungen">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+  </button>
+
+  <div class="waehlt" hidden>
+    <div class="blatt">
+      <p class="waehlt-text">wählt …</p>
+      <p class="waehlt-nummer"></p>
+      <div class="waehlt-balken"><i></i></div>
+      <a class="anrufen" href="tel:" hidden>Anrufen</a>
+      <div class="knoepfe">
+        <button type="button" class="neu">Neu</button>
+        <button type="button" class="abbrechen">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="einstellungen" hidden>
+    <div class="blatt" role="dialog" aria-label="Einstellungen">
+      <h2>Einstellungen</h2>
+      <h3>Telefon</h3>
+      <div class="designs"></div>
+      <label class="schalter"><span>Ton</span><input type="checkbox" name="ton"><i></i></label>
+      <label class="schalter"><span>Vibration</span><input type="checkbox" name="vibration"><i></i></label>
+      <button type="button" class="schliessen">Fertig</button>
+      <p class="nachweis">Fotos: CatalpaSpirit (CC BY-SA 4.0), Urmelbeauftragter, Diamondmagna (CC BY-SA 3.0), Gapcf (CC0), Wikimedia Commons. Klänge: freesound.org (CC0).</p>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+  <script src="apk-knopf.js" data-datei="waehlscheibe.apk" data-name="die Wählscheibe" data-repo="barbolt/waehlscheibe" data-stil="dunkel"></script>
+</body>
+</html>

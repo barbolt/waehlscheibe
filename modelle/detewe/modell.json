@@ -1,0 +1,34 @@
+{
+ "name": "DeTeWe grün",
+ "breite": 668,
+ "hoehe": 968,
+ "mitte": [
+  334.01,
+  581.29
+ ],
+ "matrix": [
+  1.02943,
+  0.03955,
+  0.03955,
+  0.97293
+ ],
+ "R": 236,
+ "bahn": 177.19,
+ "lochR": 38.8,
+ "winkel": [
+  22.45,
+  -3.3,
+  -29.05,
+  -54.79,
+  -80.54,
+  -106.29,
+  -132.04,
+  -157.79,
+  176.46,
+  150.71
+ ],
+ "endWinkel": 96.35,
+ "abstand": 25.75,
+ "lizenz": "CC0",
+ "quelle": "https://commons.wikimedia.org/wiki/File:DeTeWe_Telefon_mit_W%C3%A4hlscheibe.JPG"
+}

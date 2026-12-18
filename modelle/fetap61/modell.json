@@ -1,0 +1,34 @@
+{
+ "name": "FeTAp 61 grau",
+ "breite": 896,
+ "hoehe": 1299,
+ "mitte": [
+  448.42,
+  664.4
+ ],
+ "matrix": [
+  1.03686,
+  -0.01722,
+  -0.01722,
+  0.96473
+ ],
+ "R": 314,
+ "bahn": 241.54,
+ "lochR": 51.3,
+ "winkel": [
+  24.4,
+  -0.81,
+  -26.02,
+  -51.23,
+  -76.44,
+  -101.65,
+  -126.86,
+  -152.07,
+  -177.28,
+  157.51
+ ],
+ "endWinkel": 99.74,
+ "abstand": 25.21,
+ "lizenz": "CC BY-SA 3.0",
+ "quelle": "https://commons.wikimedia.org/wiki/File:Telefon_Fernsprechapparat_61_Heusenstamm_05082011.JPG"
+}

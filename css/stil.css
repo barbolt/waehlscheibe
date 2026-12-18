@@ -1,0 +1,129 @@
+/* ---------- Grundlayout ---------- */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+body {
+  background: #1b1712;
+  color: #f3eee3;
+  font-family: Georgia, "Times New Roman", serif;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  touch-action: none;
+  transition: background .4s;
+}
+main {
+  height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 3vh);
+}
+.hintergrund {
+  position: fixed; inset: -40px; background: center / cover no-repeat;
+  filter: blur(28px) brightness(.55) saturate(1.1); transform: scale(1.1);
+}
+main { position: relative; }
+.telefon {
+  position: relative; flex: none;
+  width: min(100vw, calc(78dvh * 0.69), 560px);
+  aspect-ratio: 0.69;
+  touch-action: none; overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.55);
+}
+.telefon img { position: absolute; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.telefon .foto { inset: 0; width: 100%; height: 100%; }
+.telefon .kreis { transform-origin: 50% 50%; will-change: transform; }
+
+/* Anzeige der gewählten Nummer */
+.anzeige {
+  margin: auto 0 2.2vh; min-height: 92px; width: min(92vw, 520px);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+}
+.hinweis {
+  margin: 0; text-align: center; font-style: italic; font-size: 15px; line-height: 1.5;
+  opacity: .7; transition: opacity 1.2s; text-shadow: 0 1px 6px rgba(0,0,0,.6);
+}
+.hinweis.weg, .anzeige:not(.leer) .hinweis { display: none; }
+.zeile { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+.nummer {
+  font: 400 34px "Noto Serif", "Droid Serif", "Times New Roman", serif; letter-spacing: 1.5px;
+  text-shadow: 0 2px 10px rgba(0,0,0,.6);
+}
+.loeschen {
+  width: 44px; height: 44px; padding: 9px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.12); color: #f3eee3;
+}
+.loeschen svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.anzeige.leer .loeschen { visibility: hidden; }
+.anzeige.leer .zeile { display: none; }
+.warte-balken { width: 160px; height: 2px; margin-top: 6px; background: rgba(255,255,255,.12); border-radius: 1px; overflow: hidden; }
+.warte-balken i { display: block; height: 100%; width: 0; background: #e8c27a; }
+.anzeige.leer .warte-balken { visibility: hidden; }
+
+/* ---------- Bedienelemente ---------- */
+.zahnrad {
+  position: fixed; top: calc(env(safe-area-inset-top) + 12px); right: 12px;
+  width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: rgba(0,0,0,.18); color: #f3eee3; opacity: .7; padding: 10px;
+}
+.zahnrad svg { width: 100%; height: 100%; fill: currentColor; fill-rule: evenodd; }
+
+.waehlt, .einstellungen {
+  position: fixed; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(0,0,0,.45); z-index: 10;
+}
+[hidden] { display: none !important; }
+.blatt {
+  width: min(100%, 460px); margin: 0 8px calc(env(safe-area-inset-bottom) + 8px);
+  padding: 22px 22px 18px; border-radius: 22px;
+  background: linear-gradient(#f7f2e6, #ebe3d0); color: #2a241c;
+  box-shadow: 0 12px 40px rgba(0,0,0,.5);
+  animation: hoch .25s ease-out;
+}
+@keyframes hoch { from { transform: translateY(40px); opacity: 0; } }
+.waehlt-text { margin: 0; font-style: italic; opacity: .6; text-align: center; }
+.waehlt-nummer { margin: 6px 0 14px; font: 30px "Noto Serif", "Droid Serif", "Times New Roman", serif; text-align: center; letter-spacing: 1px; }
+.waehlt-balken { height: 3px; border-radius: 2px; background: rgba(0,0,0,.1); overflow: hidden; }
+.waehlt-balken i { display: block; height: 100%; width: 0; background: #9b1c14; }
+.abbrechen, .schliessen {
+  display: block; width: 100%; margin-top: 16px; padding: 13px; border: 0; border-radius: 14px;
+  background: #2a241c; color: #f7f2e6; font: 600 17px Georgia, serif;
+}
+.einstellungen h2 { margin: 0 0 10px; font-size: 20px; }
+.einstellungen h3 { margin: 6px 0 8px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; opacity: .55; }
+.designs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+.design {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px;
+  border: 2px solid transparent; border-radius: 14px; background: none;
+  font: 12px/1.2 Georgia, serif; color: inherit;
+}
+.design[aria-pressed="true"] { border-color: #2a241c; background: rgba(0,0,0,.05); }
+.vorschau {
+  width: 100%; aspect-ratio: 0.69; border-radius: 10px;
+  background: center 70% / cover no-repeat; box-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
+.schalter {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 2px; border-top: 1px solid rgba(0,0,0,.1); font-size: 17px;
+}
+.schalter input { position: absolute; opacity: 0; pointer-events: none; }
+.schalter i {
+  position: relative; width: 50px; height: 30px; border-radius: 15px; background: #c9c1ae; transition: background .2s;
+}
+.schalter i::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s;
+}
+.schalter input:checked + i { background: #3c5940; }
+.schalter input:checked + i::after { transform: translateX(20px); }
+
+.anrufen {
+  display: block; margin-top: 16px; padding: 13px; border-radius: 14px; text-align: center; text-decoration: none;
+  background: #3c5940; color: #f7f2e6; font: 600 17px Georgia, serif;
+}
+.anrufen[hidden] { display: none; }
+.nachweis { margin: 12px 0 0; font-size: 11px; line-height: 1.4; opacity: .55; text-align: center; }
+
+/* Nur das Telefon zeigen (Nutzer 2026-12-18): Hinweis und Nummer ausgeblendet */
+.anzeige { display: none !important; }
+main { justify-content: center; }
+.knoepfe { display: flex; gap: 10px; }
+.knoepfe button { flex: 1; }
+.neu { display: block; margin-top: 16px; padding: 13px; border: 0; border-radius: 14px; background: #d8cfbb; color: #2a241c; font: 600 17px Georgia, serif; }

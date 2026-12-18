@@ -1,0 +1,35 @@
+{
+ "name": "W48 Bakelit schwarz",
+ "breite": 781,
+ "hoehe": 1132,
+ "mitte": [
+  391.02,
+  680.17
+ ],
+ "matrix": [
+  1.00925,
+  -0.02535,
+  -0.02535,
+  0.99147
+ ],
+ "R": 275,
+ "bahn": 207.8,
+ "lochR": 46.7,
+ "winkel": [
+  27.5,
+  1.87,
+  -23.76,
+  -49.39,
+  -75.02,
+  -100.65,
+  -126.28,
+  -151.91,
+  -177.54,
+  156.83
+ ],
+ "endWinkel": 103.01,
+ "abstand": 25.63,
+ "lizenz": "CC BY-SA 4.0",
+ "quelle": "https://commons.wikimedia.org/wiki/File:Telefon_W48_Schwarz.jpg",
+ "ziffernUnten": true
+}
