@@ -104,8 +104,7 @@ export class Anruf {
 
   rufeAn() {
     const n = this.nummer;
-    this.nummer = '';
-    this.zeige();
+    // Nummer bleibt stehen: „Schließen“ = weiterwählen, nur „Neu“ löscht sie
     // Rückfall, falls die Umgebung das automatische Öffnen sperrt: Link zum Antippen
     const link = this.ueber.querySelector('.anrufen');
     link.href = `tel:${n}`;
